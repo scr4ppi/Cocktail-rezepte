@@ -1666,8 +1666,8 @@
         steps: [
           "Alle Zutaten mit viel Eis im Shaker kräftig kaltshaken.",
           "In ein Longdrinkglas auf frisches Eis abseihen.",
-          "Mit einer dünnen Apfelscheibe und einer Zimtstange garnieren.",
-          "Optional für den extra Dessert-Faktor einen kleinen Klecks angeschlagene Sahne mit Zimt oben drauf geben."
+          "Mit getrocknetem Apfel und Spekulatiusstaub garnieren.",
+          "Optional für den extra Dessert-Faktor einen kleinen Klecks angeschlagene Sahne oben drauf geben."
         ]
       },
 
@@ -1714,8 +1714,7 @@
         steps: [
           "Alle Zutaten mit reichlich Eis sehr kräftig shaken, bis der Drink schön schaumig wird.",
           "In einen Tumbler abseihen.",
-          "Eine Prise Zimt oder frisch geriebene Muskatnuss auf den Schaum geben.",
-          "Mit einer (getrockneten) Orangenscheibe am Rand garnieren."
+          "Mit Spekulatius-Crumble und einer getrockneten Orangenscheibe garnieren."
         ]
       },
     };
@@ -1923,7 +1922,7 @@
     }
 
     // UI Funktionen
-    function showRecipe(id) {
+    function showRecipe(id, shouldScroll = true) {
       const recipe = recipes[id];
       if (!recipe) return;
       recipePanel.classList.add("active");
@@ -1938,8 +1937,15 @@
       cocktailTiles.forEach(tile => tile.classList.toggle("active", tile.dataset.id === id));
       
       // Falls in Mobile-Ansicht nach unten scrollen zum Rezept
-      if (window.innerWidth < 640) {
+      if (shouldScroll && window.innerWidth < 640) {
           recipePanel.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function showFirstVisibleCocktail(shouldScroll = false) {
+      const firstVisibleTile = Array.from(cocktailTiles).find(tile => tile.classList.contains("visible"));
+      if (firstVisibleTile) {
+        showRecipe(firstVisibleTile.dataset.id, shouldScroll);
       }
     }
 
@@ -1947,8 +1953,13 @@
     function selectSuggestion(id) {
         searchInput.value = "";
         searchSuggestions.classList.remove("active");
-        showRecipe(id);
+        const matchingTile = Array.from(cocktailTiles).find(tile => tile.dataset.id === id);
+        if (matchingTile) {
+          activeCategory = matchingTile.dataset.category.replace(/ /g, "-").toUpperCase();
+          categoryButtons.forEach(b => b.classList.toggle("active", b.dataset.category.toUpperCase() === activeCategory));
+        }
         filterCocktails();
+        showRecipe(id, true);
     }
 
     function filterCocktails() {
@@ -1993,8 +2004,6 @@
       let count = 0;
       cocktailTiles.forEach(tile => {
         const recipe = recipes[tile.dataset.id];
-        const show = term ? (recipe && [recipe.title, recipe.category].join(" ").toLowerCase().includes(term)) : (tile.dataset.category.toUpperCase() === activeCategory.replace("-", " "));
-        
         // Fix für Kategorie-Matching (Leerzeichen vs Bindestrich)
         const tileCat = tile.dataset.category.replace(/ /g, "-").toUpperCase();
         const finalShow = term ? (recipe && recipe.title.toLowerCase().includes(term)) : (tileCat === activeCategory.toUpperCase());
@@ -2023,15 +2032,21 @@
         btn.classList.add("active");
         activeCategory = btn.dataset.category;
         filterCocktails();
+        if (activeCategory === "BATCHES") {
+          batchPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          showFirstVisibleCocktail(false);
+          sectionTitle.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
     });
 
     cocktailTiles.forEach(tile => {
       tile.addEventListener("click", () => {
         const id = tile.dataset.id;
-        showRecipe(id);
         searchInput.value = "";
         filterCocktails();
+        showRecipe(id, true);
       });
     });
 
@@ -2265,8 +2280,9 @@
     if (batchRecipeSelect.options.length > 0) {
       batchRecipeSelect.selectedIndex = 0;
     }
-    showRecipe("whiskey-sour");
+    categoryButtons.forEach(b => b.classList.toggle("active", b.dataset.category.toUpperCase() === activeCategory.toUpperCase()));
     filterCocktails();
+    showFirstVisibleCocktail(false);
     updateBatchUI();
 
   </script>
