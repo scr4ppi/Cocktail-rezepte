@@ -979,7 +979,7 @@
         category: "Fresh & Zesty",
         alcoholVolume: "ca. 13 % vol",
         image: "garnish/GinFizzGarnish.JPG.webp",
-        batchBaseMl: 140,
+        batchBaseMl: 147.5,
         batchable: true,
         batchModes: ["standard"],
         ingredients: [
@@ -1086,7 +1086,7 @@
           "Alle Zutaten mit Eis in den Shaker geben.",
           "Kräftig shaken.",
           "In ein großes Glas füllen.",
-          "Falls vorhanden mit Kokosraspeln un Ananas garnieren."
+          "Falls vorhanden mit Kokosraspeln und Ananas garnieren."
         ]
       },
 
@@ -1467,7 +1467,7 @@
         category: "Main Character Energy",
         alcoholVolume: "ca. 16 % vol",
         image: "https://images.pexels.com/photos/34429981/pexels-photo-34429981/free-photo-of-classic-espresso-martini-on-marble-table.jpeg",
-        batchBaseMl: 90,
+        batchBaseMl: 85,
         batchable: true,
         batchModes: ["standard"],
         ingredients: [
@@ -1489,7 +1489,7 @@
         category: "Main Character Energy",
         alcoholVolume: "ca. 18 % vol",
         image: "garnish/MargharitaGarnish.JPG.webp",
-        batchBaseMl: 100,
+        batchBaseMl: 95,
         batchable: true,
         batchModes: ["standard", "slush"],
         dilution: 0.25,
@@ -1535,7 +1535,7 @@
         category: "Zero Proof",
         alcoholVolume: "0,0 % vol",
         image: "garnish/MaracujaMuleGarnish.JPG.webp",
-        batchBaseMl: 170,
+        batchBaseMl: 200,
         batchable: true,
         batchModes: ["standard"],
         ingredients: [
@@ -1579,7 +1579,7 @@
         category: "Seasonal",
         alcoholVolume: "8 % vol",
         image: "https://images.pexels.com/photos/10986589/pexels-photo-10986589.jpeg",
-        batchBaseMl: 150,
+        batchBaseMl: 130,
         batchable: false,
         batchModes: ["standard", "slush"],
         dilution: 0.25,
@@ -1587,12 +1587,12 @@
           { amount: 2, unit: "cl", name: "Triple Sec" },
           { amount: 2, unit: "cl", name: "Razz" },
           { amount: 2, unit: "cl", name: "Bacardi" },
-          { amount: 1.5, unit: "cl", name: "Matcha sirup" },
+          { amount: 1.5, unit: "cl", name: "Matcha-Sirup" },
           { amount: 2, unit: "cl", name: "Maracujasaft" },
-          { amount: 2, unit: "cl", name: "Ginger beer" },
-          { amount: 2, unit: "drops", name: "saline" },
+          { amount: 2, unit: "cl", name: "Ginger Beer" },
+          { amount: 2, unit: "drops", name: "Saline" },
           { amount: 1, unit: "cl", name: "Lime Juice" },
-          { amount: 0.5, unit: "cl", name: "pulco" }
+          { amount: 0.5, unit: "cl", name: "Pulco" }
         ],
         steps: [
           "Alle Zutaten mit Eis mixen oder shaken.",
@@ -1623,7 +1623,7 @@
         title: "Frozen Aperol",
         category: "Seasonal",
         alcoholVolume: "ca. 6 % vol",
-        image: "webp/FrozenAperol.webp",
+        image: "garnish/Frozenaperol.webp",
         batchBaseMl: 1070, 
         batchable: true,
         batchModes: ["slush"], 
@@ -1714,6 +1714,9 @@
         const ml = scaled * 10;
         return ml >= 1000 ? `${formatNumber(ml / 1000)} l` : `${formatNumber(ml)} ml`;
       }
+      if (unit === "ml") {
+        return scaled >= 1000 ? `${formatNumber(scaled / 1000)} l` : `${formatNumber(scaled)} ml`;
+      }
       if (unit === "dash") return `${formatNumber(scaled)} Dashes`;
       if (unit === "barspoon") return `${formatNumber(scaled)} Barspoon`;
       if (unit === "piece") return `${formatNumber(scaled)} Stück`;
@@ -1784,7 +1787,13 @@
 
         batchOutputMeta.textContent = `Basis: ca. ${formatNumber(recipe.batchBaseMl)} ml · Faktor ${formatNumber(factor)}`;
         batchPreviewTitle.textContent = recipe.title;
-        batchPreviewImage.src = recipe.image;
+        if (recipe.image) {
+            batchPreviewImage.src = recipe.image;
+            batchPreviewImage.style.display = "block";
+        } else {
+            batchPreviewImage.removeAttribute("src");
+            batchPreviewImage.style.display = "none";
+        }
 
         let html = recipe.ingredients.map(item => {
             const text = convertIngredientAmount(item.amount, item.unit, factor);
@@ -1961,7 +1970,7 @@
 },
 {
   "happyHourAlcoholic": [
-    "Solero",
+    "solero",
     "espresso-martini",
     "frozen-daiquiri"
   ],
@@ -2164,7 +2173,9 @@
 
     // App initialisieren
     buildBatchOptions();
-    batchRecipeSelect.value = "whiskey-sour";
+    if (batchRecipeSelect.options.length > 0) {
+      batchRecipeSelect.selectedIndex = 0;
+    }
     showRecipe("whiskey-sour");
     filterCocktails();
     updateBatchUI();
