@@ -715,6 +715,9 @@
         <button class="cocktail-tile visible" data-id="ipanema" data-category="ZERO-PROOF">Ipanema</button>
         <button class="cocktail-tile visible" data-id="maracuja-mule" data-category="ZERO-PROOF">Maracuja Mule</button>
         <button class="cocktail-tile visible" data-id="virgin-colada" data-category="ZERO-PROOF">Virgin Colada</button>
+        <button class="cocktail-tile visible" data-id="pumpkin-chai-apfelstrudel" data-category="SEASONAL">Pumpkin Chai Apfelstrudel</button>
+        <button class="cocktail-tile visible" data-id="winter-berry-spritz" data-category="SEASONAL">Winter Berry Spritz</button>
+        <button class="cocktail-tile visible" data-id="gingerbread-colada" data-category="SEASONAL">Gingerbread Colada</button>
         <button class="cocktail-tile visible" data-id="the-alchemist-matcha" data-category="SEASONAL">The Alchemist's Matcha</button>
         <button class="cocktail-tile" data-id="frozen-aperol" data-category="Seasonal">Frozen Aperol</button>
       </div>
@@ -1641,6 +1644,78 @@
           "Komplette Mischung in die Slush-Maschine füllen.",
           "Gut durchfrieren lassen, bis die gewünschte Slush-Konsistenz erreicht ist.",
           "Im Glas mit einer Orangenscheibe garniert servieren."
+        ]
+      },
+
+      "pumpkin-chai-apfelstrudel": {
+        title: "Pumpkin Chai Apfelstrudel",
+        category: "Seasonal",
+        alcoholVolume: "ca. 11 % vol",
+        image: "garnish/PumpkinChaiApfelstrudel.webp",
+        batchBaseMl: 195,
+        batchable: true,
+        batchModes: ["standard", "tap"],
+        dilution: 0.20,
+        ingredients: [
+          { amount: 4, unit: "cl", name: "brauner Rum (oder Spiced Rum)" },
+          { amount: 2, unit: "cl", name: "Licor 43" },
+          { amount: 4, unit: "cl", name: "stark aufgebrühter, abgekühlter Pumpkin Chai Tee" },
+          { amount: 1.5, unit: "cl", name: "Zimtsirup" },
+          { amount: 8, unit: "cl", name: "naturtrüber Apfelsaft" }
+        ],
+        steps: [
+          "Alle Zutaten mit viel Eis im Shaker kräftig kaltshaken.",
+          "In ein Longdrinkglas auf frisches Eis abseihen.",
+          "Mit einer dünnen Apfelscheibe und einer Zimtstange garnieren.",
+          "Optional für den extra Dessert-Faktor einen kleinen Klecks angeschlagene Sahne mit Zimt oben drauf geben."
+        ]
+      },
+
+      "winter-berry-spritz": {
+        title: "Winter Berry Spritz",
+        category: "Seasonal",
+        alcoholVolume: "ca. 11 % vol",
+        image: "garnish/WinterBerrySpritz.webp",
+        batchBaseMl: 145,
+        batchable: true,
+        batchModes: ["standard"],
+        ingredients: [
+          { amount: 3, unit: "cl", name: "Vodka oder milder Gin" },
+          { amount: 4, unit: "cl", name: "stark aufgebrühter, kalter Weihnachtstee" },
+          { amount: 2, unit: "cl", name: "Crème de Cassis (Johannisbeerlikör) oder Holunderblütenlikör" },
+          { amount: 1.5, unit: "cl", name: "Lebkuchensirup" },
+          { amount: 4, unit: "cl", name: "Cranberry-Nektar (alternativ Kirschsaft für noch mehr Süße)" },
+          { amount: 8, unit: "cl", name: "Prosecco (Extra Dry) oder halbtrockener Sekt (zum Aufgießen – NICHT in den Batch!)", separate: true }
+        ],
+        steps: [
+          "Direkt im großen Weinglas auf reichlich Eiswürfeln bauen.",
+          "Spirituose, Tee, Likör, Sirup und Saft kurz mit dem Barlöffel verrühren.",
+          "Vorsichtig mit dem Sekt aufgießen.",
+          "Mit ein paar (gerne gefrorenen) Beeren garnieren."
+        ]
+      },
+
+      "gingerbread-colada": {
+        title: "Gingerbread Colada",
+        category: "Seasonal",
+        alcoholVolume: "ca. 11 % vol",
+        image: "garnish/GingerbreadColada.webp",
+        batchBaseMl: 180,
+        batchable: false,
+        batchModes: ["standard", "slush"],
+        dilution: 0.25,
+        ingredients: [
+          { amount: 4, unit: "cl", name: "brauner Rum" },
+          { amount: 2, unit: "cl", name: "Kokoslikör (z. B. Malibu) oder Cream of Coconut" },
+          { amount: 2, unit: "cl", name: "Lebkuchensirup" },
+          { amount: 8, unit: "cl", name: "Ananassaft" },
+          { amount: 2, unit: "cl", name: "flüssige Sahne (bei Cream of Coconut reicht 1 cl)" }
+        ],
+        steps: [
+          "Alle Zutaten mit reichlich Eis sehr kräftig shaken, bis der Drink schön schaumig wird.",
+          "In einen Tumbler abseihen.",
+          "Eine Prise Zimt oder frisch geriebene Muskatnuss auf den Schaum geben.",
+          "Mit einer (getrockneten) Orangenscheibe am Rand garnieren."
         ]
       },
     };
